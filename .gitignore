@@ -1,0 +1,21 @@
+# Entornos y secretos (NUNCA subir secretos reales)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python y entornos virtuales
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Bases de datos locales y artefactos temporales
+*.db
+*.sqlite3
+dist/
+build/
+
+# Sistema operativo macOS
+.DS_Store

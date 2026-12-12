@@ -1,0 +1,32 @@
+name: SCM CI Gate
+
+on:
+  pull_request:
+    branches: [ "main" ]
+  push:
+    branches: [ "main" ]
+
+jobs:
+  quality-and-security-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Secret Scanning Check (0 secretos en Git)
+        run: |
+          if git ls-files | grep -E '(^\.env$|\.pem$|\.key$)'; then
+            echo "ERROR: Archivo de secretos rastreado en Git"
+            exit 1
+          fi
+          echo "OK: Ningun archivo de secretos rastreado en Git"
+
+      - name: Compile and Run Unit Tests
+        run: |
+          python3 -m py_compile api/app.py api/test_app.py db/migrate.py
+          python3 -m unittest discover -s api -v

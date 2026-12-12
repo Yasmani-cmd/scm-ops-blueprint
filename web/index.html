@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>SCM Ops Blueprint — Campus UNO</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 16px; background: #f8fafc; color: #0f172a; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px 20px; margin-bottom: 16px; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #dbeafe; color: #1e40af; font-weight: 600; font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e2e8f0; }
+  </style>
+</head>
+<body>
+  <h1>SCM Ops Blueprint</h1>
+  <div class="card" id="status-card">Cargando estado del entorno...</div>
+  <div class="card">
+    <h3>Elementos en Base de Datos (Migraciones Versionadas)</h3>
+    <table>
+      <thead><tr><th>ID</th><th>Nombre</th><th>Versión Origen</th><th>Estado</th></tr></thead>
+      <tbody id="items-body"></tbody>
+    </table>
+  </div>
+  <script>
+    async function init() {
+      const h = await fetch('/health').then(r => r.json());
+      document.getElementById('status-card').innerHTML =
+        `<strong>Estado:</strong> <span class="badge">${h.status.toUpperCase()}</span> &nbsp; ` +
+        `<strong>Entorno:</strong> ${h.env} &nbsp; ` +
+        `<strong>Versión:</strong> ${h.version} &nbsp; ` +
+        `<strong>Audit Flag:</strong> ${h.feature_audit_log}`;
+      const data = await fetch('/api/items').then(r => r.json());
+      document.getElementById('items-body').innerHTML = data.items.map(
+        i => `<tr><td>${i.id}</td><td>${i.nombre}</td><td>${i.version_origen}</td><td>${i.estado}</td></tr>`
+      ).join('');
+    }
+    init();
+  </script>
+</body>
+</html>
