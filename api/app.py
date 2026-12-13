@@ -23,6 +23,7 @@ def load_config() -> dict:
         "db_path": os.getenv("DB_PATH"),
         "api_secret_key": os.getenv("API_SECRET_KEY"),
         "feature_audit_log": os.getenv("FEATURE_AUDIT_LOG", "true").lower() == "true",
+        "feature_banner_msg": os.getenv("FEATURE_BANNER_MSG", "Sistema operativo bajo control SCM"),
         "version": (ROOT_DIR / "VERSION").read_text(encoding="utf-8").strip(),
     }
 
