@@ -44,5 +44,21 @@ class TestScmOpsBlueprint(unittest.TestCase):
             self.assertEqual(second, [])
 
 
+    def test_feature_flag_default_is_true(self):
+        old_env = os.environ.copy()
+        try:
+            os.environ["APP_ENV"] = "prod"
+            os.environ["APP_PORT"] = "8003"
+            os.environ["DB_PATH"] = "./data/prod.db"
+            os.environ["API_SECRET_KEY"] = "secret-prod-999"
+            os.environ.pop("FEATURE_AUDIT_LOG", None)
+            cfg = load_config()
+            self.assertTrue(cfg["feature_audit_log"])
+            self.assertTrue(len(cfg["version"]) >= 5)
+        finally:
+            os.environ.clear()
+            os.environ.update(old_env)
+
+
 if __name__ == "__main__":
     unittest.main()
