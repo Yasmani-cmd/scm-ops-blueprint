@@ -9,3 +9,4 @@ La aplicación valida estas variables al iniciar. Si una variable obligatoria no
 | `DB_PATH` | Sí | `./data/dev.db` | `string` | Ruta al archivo SQLite del entorno | `./data/stage.db` |
 | `API_SECRET_KEY` | Sí | *(ninguno)* | `secret` | Clave secreta de operación (no versionar valor real) | `changeme-local-only` |
 | `FEATURE_AUDIT_LOG` | No | `true` | `bool` | Feature flag para activar registro extendido de auditoría | `true` |
+| `FEATURE_BANNER_MSG` | No | `Sistema operativo bajo control SCM` | `string` | Mensaje operativo controlado por configuración | `Mantenimiento programado` |
