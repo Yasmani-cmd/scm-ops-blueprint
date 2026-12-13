@@ -40,7 +40,7 @@ class TestScmOpsBlueprint(unittest.TestCase):
             db_file = str(Path(tmp) / "test.db")
             first = run_migrations(db_file)
             second = run_migrations(db_file)
-            self.assertEqual(first, ["V1__init.sql", "V2__add_status.sql"])
+            self.assertEqual(first, ["V1__init.sql", "V2__add_status.sql", "V3__add_notes.sql"])
             self.assertEqual(second, [])
 
 
