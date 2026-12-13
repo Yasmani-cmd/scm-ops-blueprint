@@ -64,6 +64,18 @@ class AppHandler(BaseHTTPRequestHandler):
             )
             return
 
+        if self.path == "/api/info":
+            self._send_json(
+                200,
+                {
+                    "project": "SCM Ops Blueprint - Campus UNO",
+                    "owner": "Yasmani Maqueda",
+                    "version": self.config["version"],
+                    "env": self.config["app_env"],
+                },
+            )
+            return
+
         if self.path == "/version":
             self._send_json(
                 200,
